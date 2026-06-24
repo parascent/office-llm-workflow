@@ -1,0 +1,13 @@
+# LLM-Dev-Workflow configuration.
+# Copy to config.yaml and fill in. config.yaml is gitignored.
+
+provider: openai          # openai | anthropic | openrouter
+model: gpt-4o
+base_url: null            # null for vendor default, or a corporate gateway / Azure URL
+api_key_env: LLM_API_KEY  # name of the env var holding the key (key is NEVER read from disk)
+
+# Mock endpoints the team maintains. test_gen routes external-API tests through these.
+mock_endpoints:
+  # - name: payments-service
+  #   url: https://mock.internal/payments
+  #   notes: "stubs POST /charge, GET /refund/:id"
