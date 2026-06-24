@@ -51,3 +51,38 @@ def test_feature_loop_runs_and_translates(tmp_path, monkeypatch):
     # translate output written to generated/
     gen = (run.dir / "generated" / "models_user.py").read_text()
     assert "class User" in gen
+
+
+def test_newapp_loop_scaffolds_then_consistency_gate(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    # architect -> one change -> DONE
+    arch_outputs = iter([
+        '```json\n{"name": "fix_validations", "target_section": "validations", "new_text": "validate at input layer"}\n```',
+        '```json\n{"name": "DONE"}\n```',
+    ])
+    # scaffold -> one file -> DONE
+    scaffold_outputs = iter([
+        '```json\n{"name": "app/main.py", "content": "print(1)"}\n```',
+        '```json\n{"name": "DONE"}\n```',
+    ])
+
+    def fake_call(msgs, cfg):
+        joined = " ".join(m["content"] for m in msgs if m["role"] == "user")
+        if "FIRST change" in joined or "Next change" in joined:
+            return next(arch_outputs)
+        if "FIRST file" in joined or "Next file" in joined:
+            return next(scaffold_outputs)
+        raise AssertionError("unexpected call_model")
+
+    monkeypatch.setattr(base, "call_model", fake_call)
+    monkeypatch.setattr(gates_mod, "_prompt", lambda *a: ("y", ""))
+    # human says "done" after the first architect round
+    monkeypatch.setattr(orch, "_ask_done", lambda: True)
+
+    run = orch.create_run(root=tmp_path, slug="newapp")
+    (run.dir / "design.md").write_text("## scaffolding\nTBD")
+
+    orch.run_newapp(run, doc="## scaffolding\nTBD", app_dir=tmp_path / "app",
+                    config=CFG, prompts_dir=PROMPTS)
+
+    assert (tmp_path / "app" / "app_main.py").read_text() == "print(1)"
