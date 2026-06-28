@@ -12,6 +12,7 @@ The methodology note lives in the source Obsidian vault at
 
 - **Design:** [`docs/spec.md`](docs/spec.md) — approved.
 - **Build plan:** [`docs/plans/2026-06-24-implementation.md`](docs/plans/2026-06-24-implementation.md) — 15 TDD tasks, all complete.
+- **Operator's guide:** [`docs/getting-started.md`](docs/getting-started.md) — how to actually run a session.
 - **Tests:** `python -m pytest` — 34 passing.
 
 ## Setup
