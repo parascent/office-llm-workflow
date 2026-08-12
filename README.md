@@ -5,11 +5,13 @@ The human designs; the LLM proposes tests, critique, scaffolding, and
 translation; **every LLM proposal passes a human approval gate** before it
 affects the run.
 
-The methodology note lives in the source Obsidian vault at
-`ProgrammingTips/LLM in Development Workflow.md`.
+The original methodology note is included verbatim at
+[`docs/methodology.md`](docs/methodology.md) (source: Obsidian vault,
+`ProgrammingTips/LLM in Development Workflow.md`).
 
 ## Status
 
+- **Methodology:** [`docs/methodology.md`](docs/methodology.md) — the original "LLM in Development Workflow" note, verbatim.
 - **Design:** [`docs/spec.md`](docs/spec.md) — approved.
 - **Build plan:** [`docs/plans/2026-06-24-implementation.md`](docs/plans/2026-06-24-implementation.md) — 15 TDD tasks, all complete.
 - **Operator's guide:** [`docs/getting-started.md`](docs/getting-started.md) — how to actually run a session.
@@ -92,7 +94,7 @@ config.py         # config.yaml loader
 agents/           # base.py + the five agents
 prompts/          # curated, editable markdown prompts
 tests/            # pytest, one file per module
-docs/             # spec.md + plans/
+docs/             # methodology.md + spec.md + plans/
 runs/             # per-run audit trails (gitignored)
 ```
 
